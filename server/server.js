@@ -132,9 +132,9 @@ const db = mysql.createPool({
   enableKeepAlive: true,
   keepAliveInitialDelay: 10000,
   ssl: {
-    ca: fs.readFileSync(path.join(__dirname, "certs", "aiven-ca.pem")),
-    rejectUnauthorized: true,
-  },
+  ca: fs.readFileSync("/etc/secrets/raff-ca.pem"),
+  rejectUnauthorized: true,
+},
 });
 
 // Run startup migrations + seed in a pool-compatible async IIFE
